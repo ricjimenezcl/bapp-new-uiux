@@ -1,0 +1,38 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Set Your FingerPrint</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="finger-auth">
+    <ion-label class="title">Add a Fingerprint to make your account more secure.</ion-label>
+    <div class="cover" [ngStyle]="{'background-image': 'url(assets/images/fingerprint.png)'}"></div>
+    <ion-label class="title">Please put your finger on the fingerprint scanner to get started</ion-label>
+
+    <ion-row class="bottom-btn">
+      <ion-col size="6">
+        <ion-button expand="block" shape="round" color="light" (click)="onSucess()">
+          Skip
+        </ion-button>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button expand="block" shape="round" color="primary" (click)="onSucess()">
+          Continue
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </div>
+</ion-content>

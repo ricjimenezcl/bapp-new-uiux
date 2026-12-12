@@ -1,0 +1,68 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Booking Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="slot-screen">
+    <ion-label class="title">Select Date</ion-label>
+    <ion-datetime presentation="date" style="max-width: 100%;"> </ion-datetime>
+
+    <ion-card class="working-hours" mode="ios">
+      <div class="names">
+        <ion-label class="title">Working Hours</ion-label>
+        <ion-label class="sub-title">Cost increase after 2hrs of work.</ion-label>
+      </div>
+      <div class="cart">
+        <div class="circle" (click)="saveCartAction('remove')"> <ion-label class="lbl">-</ion-label> </div>
+        <ion-label class="quantity">{{hours}}</ion-label>
+        <div class="circle" (click)="saveCartAction('add')"> <ion-label class="lbl">+</ion-label> </div>
+      </div>
+    </ion-card>
+
+    <ion-label class="title">Select Hours</ion-label>
+    <ion-row class="slots">
+      <ion-col size="3" *ngFor="let item of slotList" (click)="save(item)">
+        <div class="slot-name" [ngStyle]="{'background-color':selected == item ? '#7210FF': '#fff'}">
+          <ion-label class="name" [ngStyle]="{'color':selected == item ? '#fff': '#7210FF'}">{{item}}</ion-label>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="promo-codes">
+      <ion-col size="10">
+        <ion-input type="text" placeholder="Enter Promo Code"></ion-input>
+      </ion-col>
+      <ion-col size="2">
+        <div class="circle" (click)="presentModal()">
+          <ion-icon slot="start" name="add" color="primary"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" fill="solid" shape="round" color="primary" (click)="onLocation()">
+      Continue
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

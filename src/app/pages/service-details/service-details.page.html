@@ -1,0 +1,154 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-content>
+  <div class="user-info-screen">
+    <div class="top-header">
+      <div class="top-btn">
+        <ion-button (click)="onBack()" fill="clear" color="light" size="small">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="light" size="small">
+          <ion-icon slot="icon-only" name="bookmark-outline"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="progress">
+        <div [ngClass]="activeIndex == item ? 'active-dots':'dots'" *ngFor="let item of [0,1,2,3,4]"></div>
+      </div>
+      <swiper-container #swiper (swiperslidechange)="changed()" [modules]="swiperModules">
+        <swiper-slide *ngFor="let item of [1,2,3,4,5]">
+          <div class="top-gallery-content" [ngStyle]="{'background-image': 'url(assets/images/banners/'+item+'.png)'}">
+            <div class="overlay"></div>
+          </div>
+        </swiper-slide>
+      </swiper-container>
+    </div>
+
+    <div class="name-content">
+      <div class="top-content">
+        <ion-label class="title">{{service}}</ion-label>
+        <ion-label class="options">Available</ion-label>
+      </div>
+      <ion-label class="address"> <ion-icon name="walk-outline" color="primary"> </ion-icon> &nbsp; {{name}}
+      </ion-label>
+      <ion-label class="address"> <ion-icon name="star-half" color="warning"> </ion-icon> &nbsp; {{rate}} (5,696
+        reviews) </ion-label>
+    </div>
+
+    <div class="bottom-content">
+      <div class="content">
+        <div class="circle">
+          <ion-icon name="globe" color="primary"></ion-icon>
+        </div>
+        <ion-label class="title">Website</ion-label>
+      </div>
+      <div class="content">
+        <div class="circle">
+          <ion-icon name="chatbubble-ellipses" color="primary"></ion-icon>
+        </div>
+        <ion-label class="title">Message</ion-label>
+      </div>
+      <div class="content">
+        <div class="circle">
+          <ion-icon name="call" color="primary"></ion-icon>
+        </div>
+        <ion-label class="title">Call</ion-label>
+      </div>
+      <div class="content">
+        <div class="circle">
+          <ion-icon name="compass" color="primary"></ion-icon>
+        </div>
+        <ion-label class="title">Direction</ion-label>
+      </div>
+      <div class="content">
+        <div class="circle">
+          <ion-icon name="navigate-circle" color="primary"></ion-icon>
+        </div>
+        <ion-label class="title">Share</ion-label>
+      </div>
+    </div>
+
+    <div class="break"></div>
+
+    <div class="main-title">
+      <ion-label class="title">About me</ion-label>
+    </div>
+
+    <ion-label class="desc"> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+      has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
+      and scrambled it to make a type specimen book.</ion-label>
+
+    <div class="main-title">
+      <ion-label class="title">Photos & Videos</ion-label>
+      <ion-button expand="block" fill="clear" shape="round" color="primary" size="small">
+        See All
+      </ion-button>
+    </div>
+
+    <ion-row class="gallery-row">
+      <ion-col size="6" *ngFor="let item of [1,2,3,4,5,6]">
+        <div class="gallery-content" [ngStyle]="{'background-image': 'url(assets/images/services/'+item+'.png)'}"></div>
+      </ion-col>
+    </ion-row>
+
+    <div class="review-content">
+      <div class="main-title-content">
+        <ion-label class="title"> <ion-icon slot="start" name="star-half" color="primary"></ion-icon> &nbsp; {{rate}}
+          (5,696
+          reviews) </ion-label>
+        <ion-button expand="block" fill="clear" shape="round" color="primary" size="small">
+          See All
+        </ion-button>
+      </div>
+      <div class="break"></div>
+
+      <div class="reviews-list">
+        <div class="list-item" *ngFor="let item of util.userList;let i = index;">
+          <div class="top-content">
+            <div class="front">
+              <div [ngStyle]="{'background-image': 'url('+item.image+')'}" class="cover"></div>
+              <ion-label class="name">{{item.name}}</ion-label>
+            </div>
+            <div class="end">
+              <ion-label class="rate"> <ion-icon slot="start" name="star" color="primary"></ion-icon> 5 </ion-label>
+              <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline" color="medium"
+                class="more-icon"></ion-icon>
+            </div>
+          </div>
+          <ion-label class="desc">Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry.</ion-label>
+          <div class="bottom-data">
+            <div class="icon-date">
+              <ion-icon slot="start" name="heart" color="danger"></ion-icon>
+              <ion-label class="name">856</ion-label>
+            </div>
+            <div class="space"></div>
+            <div class="icon-date">
+              <ion-label class="name">2 months ago</ion-label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-row>
+      <ion-col size="6">
+        <ion-button expand="block" fill="solid" shape="round" color="light">
+          Message
+        </ion-button>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button expand="block" fill="solid" shape="round" color="primary" (click)="onBookService()">
+          Book Now
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+</ion-footer>

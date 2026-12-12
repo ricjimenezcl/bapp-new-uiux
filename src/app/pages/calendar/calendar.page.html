@@ -1,0 +1,60 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar mode="md" color="primary">
+    <ion-title>
+      Calendar
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+      </ion-button>
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="calendar-screen">
+    <ion-datetime presentation="date" style="max-width: 100%;" (ionChange)="change($event)"> </ion-datetime>
+    <div class="main-title">
+      <ion-label class="title">Service Booking ( {{show == true ? util.userList.length :'0'}} )</ion-label>
+      <ion-label class="btn">See All</ion-label>
+    </div>
+
+    <div class="no-data" *ngIf="show == false">
+      <img src="assets/images/note.png" alt="" class="img">
+      <ion-label class="title">You have no service booking!</ion-label>
+      <ion-label class="sub-title">You don't have a service booking on this date</ion-label>
+    </div>
+
+    <div *ngIf="show == true">
+      <ion-card class="booking-card" mode="ios" *ngFor="let item of util.userList.slice(0,8);let i = index;">
+        <ion-row class="row-data">
+          <ion-col size="3">
+            <div class="cover" [ngStyle]="{'background-image': 'url('+item.image+')'}"></div>
+          </ion-col>
+          <ion-col size="7">
+            <div class="content">
+              <ion-label class="title"> {{item.service}} </ion-label>
+              <ion-label class="sub-title">{{item.name}}</ion-label>
+              <ion-label class="status">Upcoming</ion-label>
+            </div>
+          </ion-col>
+          <ion-col size="2">
+            <div class="circle" (click)="onInbox(i,'chat')">
+              <ion-icon name="chatbubble-ellipses" color="primary"></ion-icon>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

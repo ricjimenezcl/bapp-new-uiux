@@ -1,0 +1,34 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar mode="md" color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Create New PIN</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="verify-content">
+
+    <ion-label class="title">Add a PIN number to make your account more secure.</ion-label>
+
+    <div class="otp-content">
+      <ng-otp-input
+        [config]="{length:4,isPasswordInput:true,inputStyles:{'width': '50px','height': '50px','border':'1px solid lightgray','background-color':'#f3f3f3'},placeholder:'*'}"></ng-otp-input>
+    </div>
+
+
+    <ion-button expand="block" shape="round" color="primary" (click)="onFinger()">
+      Verify
+    </ion-button>
+  </div>
+</ion-content>

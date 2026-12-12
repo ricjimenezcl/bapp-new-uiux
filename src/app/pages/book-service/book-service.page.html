@@ -1,0 +1,43 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{name}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="book-service">
+    <ion-label class="title">Enter the number of items to be done.</ion-label>
+    <ion-card mode="ios" *ngFor="let item of util.serviceList;let i = index;" class="card-item">
+      <ion-label class="name">{{item.name}}</ion-label>
+      <div class="cart">
+        <div class="circle" (click)="saveCartAction(i,item,'remove')"> <ion-label class="lbl">-</ion-label> </div>
+        <ion-label class="quantity">{{item.quantity}}</ion-label>
+        <div class="circle" (click)="saveCartAction(i,item,'add')"> <ion-label class="lbl">+</ion-label> </div>
+      </div>
+    </ion-card>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" fill="solid" shape="round" color="primary" (click)="onSlot()">
+      Continue - ₹{{getTotal()}}
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

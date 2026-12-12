@@ -1,0 +1,45 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-content class="ion-padding">
+  <div class="welcome-screen">
+    <div class="progress">
+      <div [ngClass]="activeIndex == item ? 'active-dots':'dots'" *ngFor="let item of [0,1,2]"></div>
+    </div>
+    <swiper-container #swiper (swiperslidechange)="changed()" [modules]="swiperModules">
+      <swiper-slide>
+        <div class="slider-screen">
+          <div class="slider-image" [ngStyle]="{'background-image': 'url(assets/images/sliders/1.png)'}"></div>
+          <ion-label class="title">We provide professional service at friendly price</ion-label>
+          <ion-button expand="block" shape="round" color="primary" (click)="onNext()">
+            Next
+          </ion-button>
+        </div>
+      </swiper-slide>
+
+      <swiper-slide>
+        <div class="slider-screen">
+          <div class="slider-image" [ngStyle]="{'background-image': 'url(assets/images/sliders/2.png)'}"></div>
+          <ion-label class="title">The best results and your satisfaction is out top priority</ion-label>
+          <ion-button expand="block" shape="round" color="primary" (click)="onNext()">
+            Next
+          </ion-button>
+        </div>
+      </swiper-slide>
+
+      <swiper-slide>
+        <div class="slider-screen">
+          <div class="slider-image" [ngStyle]="{'background-image': 'url(assets/images/sliders/3.png)'}"></div>
+          <ion-label class="title">Let's make awesome changes to your home</ion-label>
+          <ion-button expand="block" shape="round" color="primary" (click)="onNext()">
+            Get Started
+          </ion-button>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+</ion-content>

@@ -1,0 +1,49 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Special Offers</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="home-screen">
+    <div class="sliders">
+      <ion-row>
+        <ion-col size="12" *ngFor="let item of util.offers">
+          <div class="slider-image" [ngStyle]="{'background-image': 'url(assets/images/banners/banner-bg.png)'}"
+            (click)="onServices(item.title)">
+            <div class="content-bg">
+              <ion-row class="content-data">
+                <ion-col size="8">
+                  <ion-label class="title">{{item.off}}%</ion-label>
+                  <ion-label class="main-title">{{item.title}}</ion-label>
+                  <ion-label class="sub-title"> {{ (item.desc.length>70)? (item.desc | slice:0:70)+'..':(item.desc) }}
+                  </ion-label>
+                </ion-col>
+                <ion-col size="4">
+                  <div class="cover" [ngStyle]="{'background-image': 'url('+item.image+')'}"></div>
+                </ion-col>
+              </ion-row>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,37 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" color="light">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>All Services</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon slot="icon-only" name="ellipsis-horizontal-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="home-screen">
+    <ion-row class="categories-list">
+      <ion-col size="3" *ngFor="let item of util.categoriesList;" (click)="onCategory(item.name)">
+        <div class="content">
+          <div class="circle-content">
+            <img [src]="item.image" alt="" class="img">
+          </div>
+          <ion-label class="title">{{ (item.name.length>15)? (item.name | slice:0:15)+'..':(item.name) }}</ion-label>
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+</ion-content>

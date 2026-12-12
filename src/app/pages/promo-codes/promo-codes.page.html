@@ -1,0 +1,42 @@
+<!--
+  Authors : initappz (Rahul Jograna)
+  Website : https://initappz.com/
+  App Name : HandyService CleanIT This App Template Source code is licensed as per the
+  terms found in the Website https://initappz.com/license
+  Copyright and Good Faith Purchasers © 2025-present initappz.
+-->
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" mode="md">
+    <ion-title>Find Promo</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light" (click)="close('close')">
+        <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="promo-codes-scree">
+    <ion-radio-group name="auto" [(ngModel)]="selected">
+      <ion-card mode="ios" class="card-content" *ngFor="let item of util.offers;">
+        <ion-item lines="none" class="item-content">
+          <ion-icon slot="start" name="ticket-outline" color="light"
+            [ngStyle]="{'background-color': item.background}"></ion-icon>
+          <ion-label class="lbl">
+            <p class="title">Discount {{item.off}}% Off</p>
+            <p class="sub-title">Special promo only today!</p>
+          </ion-label>
+          <ion-radio [value]="item.off" mode="md" slot="end"></ion-radio>
+        </ion-item>
+      </ion-card>
+    </ion-radio-group>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-button (click)="close('ok')" expand="block" fill="solid" shape="round" color="primary">
+      Apply Offer
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>
